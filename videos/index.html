@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Vixen at the Red Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;800&family=Monoton&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#4a0710,#120204 70%);color:#fff1ec;font:17px/1.5 Figtree,system-ui,sans-serif;padding:24px}
+.box{width:min(420px,100%);text-align:center}
+h1{font-family:Monoton,sans-serif;font-weight:400;font-size:clamp(44px,12vw,72px);line-height:1;margin:0;color:#fff4f5;text-shadow:0 0 6px #ff5c6a,0 0 18px #ff2a3d,0 0 42px #ff2a3d}
+.at{font-family:Shrikhand,serif;color:#ff8a93;font-size:26px;margin:8px 0 28px}
+form{display:flex;gap:10px}
+input{flex:1;min-width:0;height:52px;border-radius:999px;border:2px solid #ff2a3d;background:#120204;color:#fff;padding:0 20px;font-size:16px;font-family:inherit}
+input:focus{outline:3px solid #ff8a93;outline-offset:2px}
+button{height:52px;padding:0 24px;border-radius:999px;border:0;background:#ff2a3d;color:#fff;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer;box-shadow:0 0 28px #ff2a3d88}
+#msg{min-height:24px;margin-top:14px;color:#f3c4c8;font-size:15px}
+</style>
+</head>
+<body>
+<div class="box">
+ <h1>THE VIXEN</h1>
+ <div class="at">at the Red Room</div>
+ <form id="f"><input id="p" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" autofocus><button type="submit">Enter</button></form>
+ <div id="msg" role="status"></div>
+</div>
+<script>
+{
+const CFG={"salt": "1s1qQWzHLRljdrUfRaHLjQ==", "iter": 250000, "page": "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", "assets": {"fast.mp4": ["../a/videos_fast.mp4.bin", "video/mp4"], "promo.mp4": ["../a/videos_promo.mp4.bin", "video/mp4"], "reel.mp4": ["../a/videos_reel.mp4.bin", "video/mp4"], "santa.mp4": ["../a/videos_santa.mp4.bin", "video/mp4"], "story.mp4": ["../a/videos_story.mp4.bin", "video/mp4"]}};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const msg=document.getElementById('msg');
+async function keyFor(pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(CFG.salt),iterations:CFG.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+}
+const dec=(key,buf)=>crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+async function unlock(pw,remember){
+  msg.textContent='Unlocking…';
+  const key=await keyFor(pw);
+  let html;
+  try{ html=new TextDecoder().decode(await dec(key,b64(CFG.page))); }
+  catch(e){ msg.textContent='Wrong password. Try again.'; try{sessionStorage.removeItem('vx')}catch(_){}; return; }
+  if(remember){try{sessionStorage.setItem('vx',pw)}catch(_){}}
+  const names=Object.keys(CFG.assets); let done=0;
+  const urls=await Promise.all(names.map(async n=>{
+    const [path,mime]=CFG.assets[n];
+    const buf=new Uint8Array(await (await fetch(path)).arrayBuffer());
+    const u=URL.createObjectURL(new Blob([await dec(key,buf)],{type:mime}));
+    msg.textContent='Loading… '+(++done)+' of '+names.length; return u;
+  }));
+  names.forEach((n,i)=>{for(const q of ['"',"'","("]){const c=q==='('?')':q;html=html.split(q+n+c).join(q+urls[i]+c)}});
+  document.open();document.write(html);document.close();
+}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();unlock(document.getElementById('p').value,true)});
+try{const s=sessionStorage.getItem('vx');if(s)unlock(s,false)}catch(_){}
+}
+</script>
+</body>
+</html>
